@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>I Tried This For You 💖</title>
+<style>
+body{margin:0;font-family:Arial;color:white;text-align:center;font-size:26px;overflow:hidden;background:#ff5c8a;}
+.container{padding:20px;}
+button{font-size:24px;padding:14px 32px;margin:10px;border-radius:12px;border:none;cursor:pointer;}
+.yes{background:#00cc66;color:white;}
+.no{background:#ff4d4d;color:white;}
+img.bg{position:fixed;width:120px;opacity:0.5;}
+#img1{top:10px;left:10px;}#img2{bottom:10px;right:10px;}#img3{top:10px;right:10px;}
+.box{display:inline-block;width:110px;height:110px;background:#ffe0f0;margin:10px;border-radius:16px;line-height:110px;font-size:20px;color:#333;cursor:pointer;}
+</style>
+</head>
+<body>
+<audio id="bgMusic" src="music1.mp3" loop></audio>
+<audio id="popSound" src="pop.mp3"></audio>
+<img src="cinna1.jpeg" class="bg" id="img1">
+<img src="cinna2.jpeg" class="bg" id="img2">
+<img src="cinna3.png" class="bg" id="img3">
+<div class="container"><div id="screen"></div></div>
+
+<script>
+var screen = document.getElementById('screen');
+var bgMusic = document.getElementById('bgMusic');
+var popSound = document.getElementById('popSound');
+
+function pop(){ try{ popSound.currentTime=0; popSound.play(); }catch(e){} }
+
+// START SCREEN (VERY SIMPLE + STABLE)
+function showStart(){
+  screen.innerHTML = "<h1>Hi Bebo 💙</h1><h2>I made this just for you</h2><button class='yes' onclick='startSurprise()'>START</button>";
+}
+
+function startSurprise(){
+  pop();
+  try{ bgMusic.play(); }catch(e){}
+  screen.innerHTML = "<h1>Bebo 💖</h1><h2>Please answer some cute questions first...</h2><button class='yes' onclick='q1()'>I'm Ready</button>";
+}
+
+// QUESTIONS (NO TEMPLATE STRINGS = NO CRASH)
+function q1(){ pop(); screen.innerHTML = "<h1>Do you love me, Bebo? 💖</h1><button class='yes' onclick='q2()'>YES</button><button class='no' onclick='nope()'>NO</button>"; }
+function q2(){ pop(); screen.innerHTML = "<h1>I love you so much, you know that right? 🥺</h1><button class='yes' onclick='q3()'>YES</button><button class='no' onclick='nope()'>NO</button>"; }
+function q3(){ pop(); screen.innerHTML = "<h1>Are you happy with me? 😊</h1><button class='yes' onclick='q4()'>YES</button><button class='no' onclick='nope()'>NO</button>"; }
+function q4(){ pop(); screen.innerHTML = "<h1>Will you always stay with me? 💕</h1><button class='yes' onclick='luckyIntro()'>YES</button><button class='no' onclick='nope()'>NO</button>"; }
+function nope(){ pop(); alert('No is not allowed 😜'); }
+
+// LUCKY BOX (SIMPLE)
+var luckyTry = 0;
+function luckyIntro(){
+  luckyTry = 0;
+  screen.innerHTML = "<h1>🎁 Choose a Lucky Box, Bebo 🎁</h1>" + boxes();
+}
+
+function boxes(){
+  var html = "";
+  for(var i=0;i<6;i++){
+    html += "<div class='box' onclick='openBox()'>BOX</div>";
+  }
+  return html;
+}
+
+function openBox(){
+  pop();
+  luckyTry++;
+  if(luckyTry < 3){
+    screen.innerHTML = "<h1>😢 Oops! Try Again!</h1>" + boxes();
+  } else {
+    screen.innerHTML = "<h1>🎉 YOU WON, BEBO! 🎉</h1><h1>🍫 CHOCOLATE 🍫</h1><button class='yes' onclick='finalCountdown()'>Continue</button>";
+  }
+}
+
+function finalCountdown(){
+  var c = 5;
+  screen.innerHTML = "<h1>Countdown: " + c + "</h1>";
+  var t = setInterval(function(){
+    c--;
+    screen.innerHTML = "<h1>Countdown: " + c + "</h1>";
+    if(c<=0){ clearInterval(t); showVideos(); }
+  },1000);
+}
+
+function showVideos(){
+  screen.innerHTML = "<h1>💖 Bebo... Will you be my Valentine? 💖</h1>"+
+  "<iframe width='360' height='640' src='https://www.youtube.com/embed/AULhrzzyCR0' allowfullscreen></iframe><br><br>"+
+  "<iframe width='360' height='640' src='https://www.youtube.com/embed/2QjtGy_u9gU' allowfullscreen></iframe><h1>💙 Forever Yours 💙</h1>";
+}
+
+// INIT
+showStart();
+</script>
+</body>
+</html>
